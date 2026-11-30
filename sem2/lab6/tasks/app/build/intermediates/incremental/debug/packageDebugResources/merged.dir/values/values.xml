@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lab 6 Tasks</string>
+    <string name="empty_tasks">Список задач пуст</string>
+    <string name="login">Войти</string>
+    <string name="login_title">Вход в список задач</string>
+    <string name="password_hint">Пароль</string>
+    <string name="tasks_title">Задачи с сервера</string>
+    <string name="username_hint">Логин</string>
+    <style name="Theme.Lab6" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#6750A4</item>
+    </style>
+</resources>

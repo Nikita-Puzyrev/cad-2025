@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Защищённый список задач</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        li { margin: 12px 0; padding: 12px; border: 1px solid #ddd; border-radius: 6px; }
+        .completed { text-decoration: line-through; color: #666; }
+        input { padding: 7px; margin: 4px; }
+        button { padding: 7px 12px; cursor: pointer; }
+        .inline { display: inline; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <h1>Список задач</h1>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Выйти</button>
+    </form>
+</div>
+
+<p>Пользователь: <strong th:text="${#authentication.name}">user</strong></p>
+
+<p th:if="${#lists.isEmpty(tasks)}">Задач пока нет.</p>
+<ul>
+    <li th:each="task : ${tasks}" th:classappend="${task.completed} ? 'completed' : ''">
+        <strong th:text="${task.title}">Название задачи</strong>
+        <span> — </span>
+        <span th:text="${task.description}">Описание задачи</span>
+        <span th:text="${task.completed ? ' (Выполнена)' : ' (В процессе)'}"> (В процессе)</span>
+
+        <div th:if="${#authorization.expression('hasAnyRole(''MODERATOR'', ''ADMIN'')')}" class="inline">
+            <form class="inline" th:action="@{/deleteTask/{id}(id=${task.id})}" method="post"
+                  onsubmit="return confirm('Вы действительно хотите удалить эту задачу?');">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit">Удалить</button>
+            </form>
+            <form class="inline" th:if="${!task.completed}"
+                  th:action="@{/updateTask/{id}(id=${task.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input type="hidden" name="completed" value="true">
+                <button type="submit">Отметить выполненной</button>
+            </form>
+        </div>
+    </li>
+</ul>
+
+<h2>Добавить задачу</h2>
+<form th:action="@{/addTask}" th:object="${newTask}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <label for="title">Название:</label>
+    <input id="title" type="text" th:field="*{title}" required>
+    <label for="description">Описание:</label>
+    <input id="description" type="text" th:field="*{description}">
+    <button type="submit">Добавить</button>
+</form>
+</body>
+</html>

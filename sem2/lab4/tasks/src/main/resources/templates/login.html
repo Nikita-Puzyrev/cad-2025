@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вход</title></head>
+<body style="font-family:sans-serif;max-width:420px;margin:80px auto;padding:0 20px">
+<h1>Вход в список задач</h1>
+<p th:if="${param.error}" style="color:#b00020">Неверный логин или пароль.</p>
+<p th:if="${param.logout}" style="color:#087f23">Вы успешно вышли из приложения.</p>
+<form th:action="@{/login}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <p><label>Логин<br><input name="username" required autofocus></label></p>
+    <p><label>Пароль<br><input name="password" type="password" required></label></p>
+    <button type="submit">Войти</button>
+</form>
+<p>Пользователи: <code>user/password</code>, <code>moderator/password</code>, <code>admin/password</code>, <code>auditor/password</code>.</p>
+</body>
+</html>

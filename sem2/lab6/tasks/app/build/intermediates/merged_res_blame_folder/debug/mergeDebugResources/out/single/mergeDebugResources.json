@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "ru.bsuedu.sem2.lab6.app-debug-32:/layout_activity_login.xml.flat",
+        "source": "ru.bsuedu.sem2.lab6.app-main-34:/layout/activity_login.xml"
+    },
+    {
+        "merged": "ru.bsuedu.sem2.lab6.app-debug-32:/xml_network_security_config.xml.flat",
+        "source": "ru.bsuedu.sem2.lab6.app-main-34:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "ru.bsuedu.sem2.lab6.app-debug-32:/layout_item_task.xml.flat",
+        "source": "ru.bsuedu.sem2.lab6.app-main-34:/layout/item_task.xml"
+    },
+    {
+        "merged": "ru.bsuedu.sem2.lab6.app-debug-32:/layout_activity_task_manager.xml.flat",
+        "source": "ru.bsuedu.sem2.lab6.app-main-34:/layout/activity_task_manager.xml"
+    }
+]

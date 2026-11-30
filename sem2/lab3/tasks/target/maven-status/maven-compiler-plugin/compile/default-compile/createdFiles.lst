@@ -1,0 +1,7 @@
+ru/bsuedu/sem2/lab3/repository/TaskRepository.class
+ru/bsuedu/sem2/lab3/service/TaskService.class
+ru/bsuedu/sem2/lab3/Lab3Application.class
+ru/bsuedu/sem2/lab3/config/SecurityConfig.class
+ru/bsuedu/sem2/lab3/controller/LoginController.class
+ru/bsuedu/sem2/lab3/controller/TaskController.class
+ru/bsuedu/sem2/lab3/model/Task.class

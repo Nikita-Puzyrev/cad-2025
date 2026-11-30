@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Клиент задач</title>
+    <style>body{font-family:sans-serif;max-width:850px;margin:40px auto;padding:0 20px}li{margin:10px 0}button,input{padding:7px;margin:3px}</style>
+</head>
+<body>
+<h1>Клиент-серверный список задач</h1>
+<p>Эта страница работает как клиент и получает данные через REST API <code>/api/tasks</code>.</p>
+<form id="add-form"><input id="title" placeholder="Название" required><input id="description" placeholder="Описание"><button>Добавить</button></form>
+<p id="message"></p><ul id="tasks"></ul>
+<script>
+const list = document.querySelector('#tasks');
+const message = document.querySelector('#message');
+async function loadTasks() {
+  const response = await fetch('/api/tasks');
+  if (!response.ok) { message.textContent = 'Сначала войдите на /login'; return; }
+  const tasks = await response.json();
+  list.innerHTML = tasks.map(task => `<li><b>${escapeHtml(task.title)}</b> — ${escapeHtml(task.description || '')} (${task.completed ? 'выполнена' : 'в процессе'}) <button onclick="completeTask(${task.id})">Выполнить</button> <button onclick="deleteTask(${task.id})">Удалить</button></li>`).join('');
+}
+async function completeTask(id) { await fetch('/api/tasks/' + id, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({completed:true})}); loadTasks(); }
+async function deleteTask(id) { if (confirm('Удалить задачу?')) { await fetch('/api/tasks/' + id, {method:'DELETE'}); loadTasks(); } }
+document.querySelector('#add-form').addEventListener('submit', async event => { event.preventDefault(); await fetch('/api/tasks', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({title:title.value, description:description.value})}); event.target.reset(); loadTasks(); });
+function escapeHtml(value) { return value.replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[character])); }
+loadTasks();
+</script>
+</body>
+</html>
