@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Удаление задачи</title><link rel="stylesheet" th:href="@{/css/tasks.css}">
+</head>
+<body>
+<main class="surface narrow">
+    <h1>Удалить задачу?</h1>
+    <p class="description" th:text="${task.title}"></p>
+    <div class="inline">
+        <a class="button secondary" th:href="@{/}">Отмена</a>
+        <form th:action="@{/deleteTask/{id}(id=${task.id})}" method="post"><button class="danger solid">Удалить задачу</button></form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" th:href="@{/css/tasks.css}">
+</head>
+<body>
+<main class="workspace">
+    <header class="heading">
+        <div><h1>Список задач</h1><p class="muted" th:text="|В списке: ${#lists.size(tasks)}|">В списке: 0</p></div>
+        <form class="search" th:action="@{/}" method="get" role="search">
+            <label for="query">Поиск задач</label>
+            <div class="inline"><input id="query" name="q" th:value="${query}" placeholder="Название, описание, категория">
+                <button>Найти</button><a th:if="${!query.isBlank()}" class="secondary button" th:href="@{/}">Сбросить</a></div>
+        </form>
+    </header>
+    <p th:if="${notice}" class="notice" role="status" th:text="${notice}"></p>
+    <p th:if="${error}" class="error" role="alert" th:text="${error}"></p>
+    <div class="columns">
+        <aside class="forms">
+            <section class="surface">
+                <h2>Новая задача</h2>
+                <form class="stack" th:action="@{/addTask}" method="post">
+                    <label>Название<input name="title" maxlength="120" required></label>
+                    <label>Описание<textarea name="description" rows="3" maxlength="400"></textarea></label>
+                    <label>Категория<select name="category" required>
+                        <option th:each="entry : ${categories}" th:value="${entry}" th:text="${entry}"></option>
+                    </select></label>
+                    <label>Срок выполнения<input type="date" name="dueDate"></label>
+                    <button>Добавить задачу</button>
+                </form>
+            </section>
+            <section class="surface">
+                <h2>Новая категория</h2>
+                <form class="stack" th:action="@{/categories}" method="post">
+                    <label>Название категории<input name="name" maxlength="40" required></label>
+                    <button class="secondary">Добавить категорию</button>
+                </form>
+            </section>
+        </aside>
+        <section aria-labelledby="task-list">
+            <h2 id="task-list" class="list-title">Задачи</h2>
+            <p th:if="${#lists.isEmpty(tasks)}" class="surface muted"
+               th:text="${query.isBlank()} ? 'Задач пока нет.' : 'По этому запросу ничего не найдено.'">Задач пока нет.</p>
+            <article th:each="task : ${tasks}" class="surface task-card" th:attr="data-task-id=${task.id}">
+                <div class="chips">
+                    <span class="tag" th:text="${task.category}"></span>
+                    <span class="status" th:classappend="${task.completed} ? ' done' : ''"
+                          th:text="${task.completed} ? 'Выполнена' : 'Открыта'"></span>
+                </div>
+                <h3 th:text="${task.title}"></h3>
+                <p th:unless="${task.description.isBlank()}" class="description" th:text="${task.description}"></p>
+                <p th:if="${task.dueDate != null}" class="muted">Срок <time th:datetime="${task.dueDate}" th:text="${task.dueDate}"></time></p>
+                <div class="inline task-actions">
+                    <form th:action="@{/updateTask/{id}(id=${task.id})}" method="post">
+                        <input type="hidden" name="completed" th:value="${!task.completed}">
+                        <button class="secondary" th:text="${task.completed} ? 'Открыть снова' : 'Завершить'"></button>
+                    </form>
+                    <a class="button danger" th:href="@{/deleteTask/{id}(id=${task.id})}">Удалить</a>
+                </div>
+                <details class="comments" th:open="${!#lists.isEmpty(task.comments)}">
+                    <summary th:text="|Комментарии (${#lists.size(task.comments)})|">Комментарии</summary>
+                    <ul th:unless="${#lists.isEmpty(task.comments)}">
+                        <li th:each="entry : ${task.comments}" th:text="${entry}"></li>
+                    </ul>
+                    <form class="inline" th:action="@{/tasks/{id}/comments(id=${task.id})}" method="post">
+                        <label>Новый комментарий<input name="text" maxlength="300" required></label>
+                        <button class="secondary">Отправить</button>
+                    </form>
+                </details>
+            </article>
+        </section>
+    </div>
+</main>
+</body>
+</html>
