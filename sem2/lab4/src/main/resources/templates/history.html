@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Task History</title>
+</head>
+<body>
+<h1 th:text="'История задачи #' + ${task.id}"></h1>
+<p th:text="${task.state}"></p>
+
+<table border="1" cellpadding="4">
+    <tr>
+        <th>Дата изменения</th>
+        <th>Старое состояние</th>
+        <th>Новое состояние</th>
+    </tr>
+    <tr th:each="item : ${history}">
+        <td th:text="${#temporals.format(item.changedAt, 'dd.MM.yyyy HH:mm:ss')}"></td>
+        <td th:text="${item.oldState != null ? item.oldState : '—'}"></td>
+        <td th:text="${item.newState}"></td>
+    </tr>
+</table>
+
+<p><a th:href="@{/}">Назад</a></p>
+</body>
+</html>
