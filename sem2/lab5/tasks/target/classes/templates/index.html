@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Задачи — PostgreSQL</title></head>
+<body style="font-family:sans-serif;max-width:900px;margin:40px auto;padding:0 20px">
+<header style="display:flex;justify-content:space-between;align-items:center">
+    <h1>Список задач</h1>
+    <form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Выйти</button></form>
+</header>
+<p>Пользователь: <strong th:text="${#authentication.name}">user</strong>. Данные хранятся в PostgreSQL.</p>
+<p th:if="${#lists.isEmpty(tasks)}">Задач пока нет.</p>
+<ul>
+    <li th:each="task : ${tasks}">
+        <strong th:text="${task.title}">Задача</strong> — <span th:text="${task.description}">Описание</span>
+        <span th:text="${task.completed ? ' (Выполнена)' : ' (В процессе)'}"></span>
+        <span th:if="${#authorization.expression('hasAnyRole(''MODERATOR'', ''ADMIN'')')}">
+            <form style="display:inline" th:action="@{/deleteTask/{id}(id=${task.id})}" method="post" onsubmit="return confirm('Удалить задачу?')">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Удалить</button>
+            </form>
+            <form style="display:inline" th:if="${!task.completed}" th:action="@{/updateTask/{id}(id=${task.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><input type="hidden" name="completed" value="true"><button>Выполнить</button>
+            </form>
+        </span>
+    </li>
+</ul>
+<h2>Добавить задачу</h2>
+<form th:action="@{/addTask}" th:object="${newTask}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <input th:field="*{title}" placeholder="Название" required>
+    <input th:field="*{description}" placeholder="Описание">
+    <button type="submit">Добавить</button>
+</form>
+</body>
+</html>

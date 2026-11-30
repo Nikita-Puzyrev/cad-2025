@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Lab 6 Tasks</string>
+    <string name="login_title">Вход в список задач</string>
+    <string name="username_hint">Логин</string>
+    <string name="password_hint">Пароль</string>
+    <string name="login">Войти</string>
+    <string name="tasks_title">Задачи с сервера</string>
+    <string name="empty_tasks">Список задач пуст</string>
+</resources>
