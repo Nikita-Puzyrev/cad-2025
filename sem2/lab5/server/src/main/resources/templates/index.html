@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo Tracker</title>
+</head>
+<body>
+<p>
+    Пользователь: <b sec:authentication="name"></b>
+    (<span sec:authentication="principal.authorities"></span>)
+</p>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+<h1>ToDo List</h1>
+
+<form th:action="@{/search}" method="get" sec:authorize="hasAnyRole('MODERATOR', 'ANALYST')">
+    <input type="text" name="query" th:value="${query}" placeholder="Поиск по задачам">
+    <button type="submit">Search</button>
+    <a th:href="@{/}" th:if="${query != null}">Reset</a>
+</form>
+
+<p th:if="${query != null}" th:text="'Найдено задач: ' + ${tasks.size()}"></p>
+
+<ul>
+    <li th:each="task : ${tasks}">
+        <span th:text="${task.title}"></span>
+        <span th:text="${task.description}"></span>
+        <span th:text="${task.completed ? 'Completed' : 'Pending'}"></span>
+        <form th:action="@{/deleteTask/{id}(id=${task.id})}" method="post" style="display:inline;"
+              sec:authorize="hasRole('MODERATOR')">
+            <button type="submit">Delete</button>
+        </form>
+        <form th:action="@{/updateTask/{id}(id=${task.id})}" method="post" style="display:inline;"
+              sec:authorize="hasRole('MODERATOR')">
+            <input type="hidden" name="completed" th:value="${!task.completed}">
+            <button type="submit" th:text="${task.completed ? 'Mark as Pending' : 'Mark as Completed'}"></button>
+        </form>
+        <a th:href="@{/history/{id}(id=${task.id})}" sec:authorize="hasAnyRole('MODERATOR', 'ANALYST')">History</a>
+    </li>
+</ul>
+
+<div sec:authorize="hasAnyRole('USER', 'MODERATOR')">
+    <h2>Add New Task</h2>
+    <form th:action="@{/addTask}" method="post">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required>
+        <label for="description">Description:</label>
+        <input type="text" id="description" name="description">
+        <button type="submit">Add Task</button>
+    </form>
+</div>
+</body>
+</html>

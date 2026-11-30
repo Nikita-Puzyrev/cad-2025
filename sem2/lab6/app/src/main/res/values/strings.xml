@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TodoClient</string>
+    <string name="tasks_title">Список задач</string>
+    <string name="login_title">Вход в систему</string>
+    <string name="username_hint">Логин</string>
+    <string name="password_hint">Пароль</string>
+    <string name="login_button">Войти</string>
+    <string name="empty_credentials">Введите логин и пароль</string>
+    <string name="load_error">Ошибка загрузки задач</string>
+    <string name="auth_error">Неверный логин или пароль</string>
+    <string name="network_error">Сервер недоступен</string>
+</resources>
