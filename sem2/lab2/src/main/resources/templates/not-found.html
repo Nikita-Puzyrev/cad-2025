@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Задача не найдена</title><link rel="stylesheet" th:href="@{/css/tasks.css}">
+</head>
+<body>
+<main class="surface narrow">
+    <h1>Задача не найдена</h1>
+    <p class="description" th:text="${message}"></p>
+    <a class="button secondary" th:href="@{/}">К списку задач</a>
+</main>
+</body>
+</html>

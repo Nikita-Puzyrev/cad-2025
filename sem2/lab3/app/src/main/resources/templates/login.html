@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход · Зоомагазин</title>
+    <link rel="stylesheet" th:href="@{/css/workspace.css}">
+</head>
+<body class="login-page">
+<main class="login-card card">
+    <p class="brand">Зоомагазин</p>
+    <h1>Вход</h1>
+    <p class="muted">Введите данные учебной учётной записи.</p>
+    <p th:if="${param.error != null}" class="message error" role="alert">Неверный логин или пароль.</p>
+    <p th:if="${param.logout != null}" class="message" role="status">Вы вышли из системы.</p>
+    <form class="form-stack" method="post" th:action="@{/login}">
+        <label>Логин <input name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Войти</button>
+    </form>
+</main>
+</body>
+</html>

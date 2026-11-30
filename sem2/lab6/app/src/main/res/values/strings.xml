@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Задачи магазина</string>
+    <string name="store_label">Зоомагазин</string>
+    <string name="sign_in_title">Вход</string>
+    <string name="sign_in_hint">Войди, чтобы посмотреть задачи магазина.</string>
+    <string name="username">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="sign_in">Войти</string>
+    <string name="sign_out">Выйти</string>
+    <string name="refresh">Обновить</string>
+    <string name="loading">Загружаем задачи…</string>
+    <string name="checking">Проверяем учётную запись…</string>
+    <string name="credentials_required">Введи логин и пароль.</string>
+    <string name="error_unauthorized">Неверный логин или пароль.</string>
+    <string name="error_forbidden">Текущей учётной записи недоступен список задач.</string>
+    <string name="error_server">Сервер вернул HTTP %1$d.</string>
+    <string name="error_offline">Не удалось загрузить задачи. Проверь, запущен ли сервер.</string>
+    <string name="error_unexpected">Сервер вернул данные неизвестного формата.</string>
+    <string name="empty_tasks">Задач пока нет. Нажми «Обновить», чтобы проверить ещё раз.</string>
+    <string name="account_label">Вход выполнен как %1$s</string>
+    <string name="task_count">Задач: %1$d · открыто: %2$d</string>
+    <string name="done">Выполнена</string>
+    <string name="open">Открыта</string>
+    <string name="priority_low">Низкий</string>
+    <string name="priority_normal">Обычный</string>
+    <string name="priority_high">Высокий</string>
+    <string name="priority_label">Приоритет: %1$s</string>
+    <string name="task_meta">%1$s · автор %2$s</string>
+    <string name="subtasks_label">Подзадачи</string>
+    <string name="subtask_state">%1$s — %2$s</string>
+</resources>

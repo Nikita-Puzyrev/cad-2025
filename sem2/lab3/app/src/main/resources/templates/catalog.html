@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог · Зоомагазин</title>
+    <link rel="stylesheet" th:href="@{/css/workspace.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header(${username}, 'CATALOG')}"></header>
+<main class="workspace">
+    <div class="page-heading">
+        <div>
+            <h1 id="catalog-heading">Каталог зоотоваров</h1>
+            <p class="muted" th:text="|Всего товаров: ${#lists.size(products)}|">Всего товаров: 0</p>
+        </div>
+        <a class="button" th:href="@{/catalog/html}">Скачать HTML</a>
+    </div>
+    <div class="card table-wrap" role="region" aria-labelledby="catalog-heading" tabindex="0">
+        <table>
+            <thead><tr>
+                <th scope="col">ID</th><th scope="col">Название</th><th scope="col">Описание</th>
+                <th scope="col" class="num">Категория</th><th scope="col" class="num">Цена</th>
+                <th scope="col" class="num">Остаток</th><th scope="col">Адрес изображения</th>
+                <th scope="col">Создан</th><th scope="col">Обновлён</th>
+            </tr></thead>
+            <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.productId}"></td><td th:text="${p.name}"></td>
+                <td th:text="${p.description}"></td><td class="num" th:text="${p.categoryId}"></td>
+                <td class="num" th:text="${p.price.toPlainString()}"></td><td class="num" th:text="${p.stockQuantity}"></td>
+                <td class="url" th:text="${p.imageUrl}"></td>
+                <td th:text="${p.createdAt.toInstant().toString().substring(0,10)}"></td>
+                <td th:text="${p.updatedAt.toInstant().toString().substring(0,10)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

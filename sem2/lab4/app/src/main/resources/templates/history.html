@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Журнал · Зоомагазин</title>
+    <link rel="stylesheet" th:href="@{/css/workspace.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header(${username}, 'MODERATOR')}"></header>
+<main class="workspace audit-page">
+    <div class="page-heading">
+        <h1>Журнал</h1>
+        <a class="button secondary" th:href="@{/tasks}">К задачам</a>
+    </div>
+    <section aria-labelledby="task-history-title">
+        <h2 id="task-history-title">Изменения задач</h2>
+        <div class="card table-wrap" role="region" aria-labelledby="task-history-title" tabindex="0">
+            <table>
+                <thead><tr><th scope="col">ID задачи</th><th scope="col">Время UTC</th>
+                    <th scope="col">До изменения</th><th scope="col">После изменения</th></tr></thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(changes)}"><td colspan="4">Записей пока нет.</td></tr>
+                <tr th:each="entry : ${changes}">
+                    <td th:text="${entry.taskId}"></td><td th:text="${entry.changedAt}"></td>
+                    <td class="state" th:text="${entry.oldState} ?: '—'"></td>
+                    <td class="state" th:text="${entry.newState} ?: '—'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section aria-labelledby="login-history-title">
+        <h2 id="login-history-title">Входы пользователей</h2>
+        <div class="card table-wrap" role="region" aria-labelledby="login-history-title" tabindex="0">
+            <table>
+                <thead><tr><th scope="col">ID</th><th scope="col">Время UTC</th>
+                    <th scope="col">Пользователь</th><th scope="col">IP-адрес</th></tr></thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(logins)}"><td colspan="4">Записей пока нет.</td></tr>
+                <tr th:each="entry : ${logins}">
+                    <td th:text="${entry.id}"></td><td th:text="${entry.loggedAt}"></td>
+                    <td th:text="${entry.user.username}"></td><td th:text="${entry.ipAddress}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

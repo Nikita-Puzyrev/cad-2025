@@ -1,0 +1,12 @@
+<header class="topbar" th:fragment="header(username, role)" xmlns:th="http://www.thymeleaf.org">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/}">Зоомагазин</a>
+        <div class="account">
+            <span th:text="${username}"></span>
+            <span class="role" th:text="${role}"></span>
+            <form method="post" th:action="@{/logout}">
+                <button type="submit" class="button secondary">Выйти</button>
+            </form>
+        </div>
+    </div>
+</header>
