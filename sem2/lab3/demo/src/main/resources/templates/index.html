@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; padding: 8px; border-bottom: 1px solid #ccc; display: flex; align-items: center; gap: 15px; }
+        .completed { color: green; font-weight: bold; }
+        .pending { color: orange; font-weight: bold; }
+        .delete-btn { color: red; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>ToDo List</h1>
+
+    <ul>
+        <!-- Список задач -->
+        <li th:each="task : ${tasks}">
+            <b th:text="${task.title}"></b>: 
+            <span th:text="${task.description}"></span>
+            
+            <span th:class="${task.completed ? 'completed' : 'pending'}"
+                  th:text="${task.completed ? 'Completed' : 'Pending'}"></span>
+
+            <!-- ВАРИАНТ 3: Подтверждение удаления через onclick -->
+            <a class="delete-btn" 
+               th:href="@{/deleteTask/{id}(id=${task.id})}" 
+               onclick="return confirm('Вы уверены, что хотите удалить эту задачу?');">
+               Delete
+            </a>
+
+            <!-- Форма переключения статуса -->
+            <form th:action="@{/updateTask/{id}(id=${task.id})}" method="post" style="display:inline;">
+                <input type="hidden" name="completed" th:value="${!task.completed}">
+                <button type="submit" th:text="${task.completed ? 'Mark as Pending' : 'Mark as Completed'}"></button>
+            </form>
+        </li>
+    </ul>
+
+    <h2>Add New Task</h2>
+    <form th:action="@{/addTask}" method="post">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+        
+        <label for="description">Description:</label><br>
+        <input type="text" id="description" name="description" required><br><br>
+        
+        <button type="submit">Add Task</button>
+    </form>
+</body>
+</html>

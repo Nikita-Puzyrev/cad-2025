@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo List — Вариант 5</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f9f9f9; }
+        .container { max-width: 650px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-box input { flex-grow: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; background: #3498db; color: white; text-decoration: none; }
+        .btn-reset { background: #95a5a6; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 12px; padding: 10px; border: 1px solid #e1e8ed; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .completed { color: #27ae60; font-weight: bold; }
+        .pending { color: #e67e22; font-weight: bold; }
+        .delete-link { color: #e74c3c; margin-left: 10px; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>ToDo Список задач</h1>
+
+    <!-- ВАРИАНТ 5: Форма поиска -->
+    <form action="/" method="get" class="search-box">
+        <input type="text" name="search" th:value="${search}" placeholder="Поиск по названию или описанию...">
+        <button type="submit" class="btn">Найти</button>
+        <a th:if="${search != null and !search.isEmpty()}" href="/" class="btn btn-reset">Сброс</a>
+    </form>
+
+    <!-- Список задач -->
+    <ul>
+        <li th:each="task : ${tasks}">
+            <div>
+                <b th:text="${task.title}"></b> — 
+                <span th:text="${task.description}"></span>
+                <span th:class="${task.completed ? 'completed' : 'pending'}"
+                      th:text="${task.completed ? ' (Выполнено)' : ' (В процессе)'}"></span>
+            </div>
+            <div>
+                <form th:action="@{/updateTask/{id}(id=${task.id})}" method="post" style="display:inline;">
+                    <input type="hidden" name="completed" th:value="${!task.completed}">
+                    <button type="submit" th:text="${task.completed ? 'Вернуть' : 'Завершить'}"></button>
+                </form>
+                <a class="delete-link" th:href="@{/deleteTask/{id}(id=${task.id})}">Удалить</a>
+            </div>
+        </li>
+        <li th:if="${#lists.isEmpty(tasks)}" style="color: gray;">Задачи не найдены</li>
+    </ul>
+
+    <hr style="margin: 25px 0;">
+
+    <!-- Форма создания новой задачи -->
+    <h2>Новая задача</h2>
+    <form th:action="@{/addTask}" method="post">
+        <label>Название:</label><br>
+        <input type="text" name="title" required style="width: 100%; padding: 6px; box-sizing: border-box; margin-bottom: 10px;"><br>
+        <label>Описание:</label><br>
+        <input type="text" name="description" required style="width: 100%; padding: 6px; box-sizing: border-box; margin-bottom: 15px;"><br>
+        <button type="submit" class="btn" style="background: #2ecc71;">Добавить задачу</button>
+    </form>
+</div>
+</body>
+</html>
